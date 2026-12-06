@@ -1,0 +1,37 @@
+# R history and session files
+.Rhistory
+**/.Rhistory
+.RData
+**/.RData
+.Rapp.history
+.Ruserdata
+
+# RStudio
+.Rproj.user/
+*.Rproj.user
+
+# R Markdown / knitr caches
+*_cache/
+*_files/
+/.quarto/
+rsconf.rds
+
+# Package / environment
+renv/library/
+renv/staging/
+packrat/lib*/
+
+# Temp and logs
+*.log
+*.tmp
+*~
+~$*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/

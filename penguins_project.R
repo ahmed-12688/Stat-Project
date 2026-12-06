@@ -1,8 +1,7 @@
 # ===== Project 5: Penguin Species Classification =====
 
 # ---------- 0. Setup ----------
-setwd("D:/stat project")   # فولدر الداتا (استخدم / مش \)
-
+setwd("D:/Ahmed Eid Workspace/Ahmed Eid Uni Stuff/3rd year/5th Sem/Statistical Inference/Statistical inference Project/Dataset")   # فولدر الداتا (استخدم / مش \)
 pkgs <- c("e1071", "rpart", "rpart.plot", "randomForest", "dplyr")
 install.packages(setdiff(pkgs, rownames(installed.packages())))   # يسطّب الناقص بس
 
