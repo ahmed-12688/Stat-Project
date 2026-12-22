@@ -1,30 +1,28 @@
-# ===== Project 5: Penguin Species Classification =====
 
-# ---------- 0. Setup ----------
 setwd("D:/Ahmed Eid Workspace/Ahmed Eid Uni Stuff/3rd year/5th Sem/Statistical Inference/Statistical inference Project/Dataset")   # فولدر الداتا (استخدم / مش \)
 pkgs <- c("e1071", "rpart", "rpart.plot", "randomForest", "dplyr")
-install.packages(setdiff(pkgs, rownames(installed.packages())))   # يسطّب الناقص بس
+install.packages(setdiff(pkgs, rownames(installed.packages())))  
 
-library(e1071)         # Naive Bayes + SVM
-library(rpart)         # Decision Tree
-library(rpart.plot)    # plot the tree
-library(randomForest)  # Random Forest
+library(e1071)          
+library(rpart)         
+library(rpart.plot)    
+library(randomForest)  
 library(dplyr)
 
-# ---------- 1. Import ----------
+# ----------  Import ----------
 penguins <- read.csv("penguins.csv")
 str(penguins)
-colSums(is.na(penguins))                       # NA per column
+colSums(is.na(penguins))                       
 
-# ---------- 2. Cleaning + new feature ----------
+# ----------  Cleaning + new feature ----------
 p <- penguins %>%
-  select(-year) %>%                            # not a body measurement
-  na.omit() %>%                                # drop rows with NA (344 -> 333)
+  select(-year) %>%                           
+  na.omit() %>%                                
   mutate(across(c(species, island, sex), as.factor),
-         bill_ratio = bill_length_mm / bill_depth_mm)   # new feature
+         bill_ratio = bill_length_mm / bill_depth_mm)   
 summary(p)
 
-# ---------- 3. Visualization ----------
+# ----------  Visualization ----------
 par(mfrow = c(2, 2))
 barplot(table(p$species, p$island), beside = TRUE, legend = TRUE, main = "Species per island")
 hist(p$flipper_length_mm, main = "Flipper length", xlab = "mm")
@@ -36,10 +34,10 @@ par(mfrow = c(1, 1))
 pairs(p[, c("bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g")],
       col = p$species, pch = 19)
 
-# ---------- 4. Models ----------
+# ----------  Models ----------
 pred <- function(m, d) if (inherits(m, "rpart")) predict(m, d, type = "class") else predict(m, d)
 
-run <- function(f, seed = NULL) {                # one 70/30 split -> accuracy of 4 models
+run <- function(f, seed = NULL) {               
   if (!is.null(seed)) set.seed(seed)
   i <- sample(nrow(p), 0.7 * nrow(p)); train <- p[i, ]; test <- p[-i, ]
   m <- list(NaiveBayes = naiveBayes(f, train), DecisionTree = rpart(f, train, method = "class"),
@@ -60,13 +58,13 @@ for (n in names(models)) {
   cat("Accuracy:", mean(pred(models[[n]], test) == test$species), "\n")
 }
 
-rpart.plot(models$DecisionTree)                  # the tree
-varImpPlot(models$RandomForest)                  # which features matter most
+rpart.plot(models$DecisionTree)                 
+varImpPlot(models$RandomForest)                  
 
-# ---------- 5. Compare models (average of 30 random splits) ----------
+# ----------  Compare models (average of 30 random splits) ----------
 round(rowMeans(replicate(30, run(f_main))), 3)
 
-# ---------- 6. Feature impact (add / remove variables) ----------
+# ----------  Feature impact (add / remove variables) ----------
 experiments <- list(
   "All 4 measurements"        = f_main,
   "- bill_length"             = species ~ bill_depth_mm + flipper_length_mm + body_mass_g,
